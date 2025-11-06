@@ -1,0 +1,7 @@
+# Showcase this worker on https://openrelik.org/marketplace
+publish: true
+
+# Worker Metadata. This section is required.
+display_name: Txt File to CSV Worker
+description: Smashes provided text format files together into one csv file
+
