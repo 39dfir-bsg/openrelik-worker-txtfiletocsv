@@ -6,8 +6,13 @@ FROM ubuntu:24.04
 RUN echo 'debconf debconf/frontend select Noninteractive' | debconf-set-selections
 
 # Install poetry and any other dependency that your worker needs.
+# Install poetry and any other dependency that your worker needs.
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-pip \
     python3-poetry \
+    p7zip-full \
+    gpg-agent \
+    tzdata \
     wget \
     unzip \
     apt-transport-https \

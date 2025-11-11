@@ -1,7 +1,7 @@
 # Openrelik worker txtfiletocsv
 ## Description
 
-Provide some txt files to this (like logs eg. PSReadLine) and it'll bundle them all up into one csv file with columns:
+Provide a directory consistent .zip archive (like a KAPE image) with txt files in it to this (like logs eg. PSReadLine) and it'll bundle them all up into one csv file with columns:
   - filename
   - original filepath
   - row number
@@ -11,9 +11,9 @@ Provide some txt files to this (like logs eg. PSReadLine) and it'll bundle them 
 A nice glob to use for files like this might include:
 `*ConsoleHost_history.txt,*MPDetection-*.log,*MPLog-*.log`
 
-Supports an `.openrelik-config` file.
+Supports an `.openrelik-config` file inside a `openrelik-config.zip` with passthrough (passes the config onwards) .
 
-Supply an `.openrelik-config` file to this worker with an `openrelik-hostname:` argument and it will prefix any output with the included hostname. It will also perform passthrough of the `.openrelik-config` file so it can be used in any follow on worker tasks. If you're running an extract from an archive task before this, place your `.openrelik-config` file in an archive (eg. `openrelik-config.zip`) and add globs for it (`*.openrelik-config`) to your extract from archive task.
+Supply an `.openrelik-config` file to this worker with an `openrelik-hostname:` argument and it will prefix any output with the included hostname. It will also perform passthrough of the `.openrelik-config` file so it can be used in any follow on worker tasks.
 
 ## Deploy
 Update your `config.env` file to set `OPENRELIK_WORKER_TXTFILETOCSV_VERSION` to the tagged release version you want to use.
